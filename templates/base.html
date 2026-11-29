@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="中医药信息管理系统 · 药材 / 方剂 / 医案 数据管理">
+  <title>{% block title %}首页{% endblock %} · 中医药信息管理系统</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-page="{% block page_key %}home{% endblock %}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  {% include "partials/_header.html" %}
+  <div class="layout">
+    {% include "partials/_sidebar.html" %}
+    <main id="main" class="main" tabindex="-1">
+      <div class="breadcrumb">{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a>{% endblock %}</div>
+      {% include "partials/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script id="csrf-token" type="application/json">{"token": "{{ csrf_token }}"}</script>
+  <script src="{% static 'js/common.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

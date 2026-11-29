@@ -1,0 +1,43 @@
+/* static/css/responsive.css —— 媒体查询 */
+@media (max-width:1199px){
+  .layout{grid-template-columns:72px minmax(0,1fr)}
+  .sidebar .brand span,.sidebar .nav-group,.sidebar .nav-item .txt,.side-reset{display:none}
+  .sidebar{padding:16px 10px}
+  .sidebar .brand{justify-content:center;padding:0 0 14px}
+  .sidebar .nav-item{justify-content:center;padding:10px}
+  .main{padding:20px}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;inset:56px auto 0 0;width:240px;transform:translateX(-100%);
+           transition:transform .2s;z-index:40;background:var(--surface);box-shadow:2px 0 12px rgba(0,0,0,.1)}
+  .sidebar.is-open{transform:translateX(0)}
+  .sidebar .brand span,.sidebar .nav-group,.sidebar .nav-item .txt,.side-reset{display:unset}
+  .nav-toggle{display:inline-block}
+  .global-search{flex:1;max-width:none}
+  .top-right{display:none}
+  .main{padding:16px}
+  .page-head{flex-direction:column;align-items:stretch}
+  .page-head__actions{flex-wrap:wrap}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .filter-bar select,.filter-bar .btn,.filter-bar input[type="search"]{width:100%;min-width:unset}
+  .form-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .case-chain{flex-direction:column}
+  .case-chain__arrow{transform:rotate(90deg)}
+  .data-table thead{display:none}
+  .data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%}
+  .data-table tr{background:var(--surface);border:1px solid var(--line);
+                 border-radius:var(--radius);margin-bottom:12px;padding:8px}
+  .data-table td{border:none;display:flex;justify-content:space-between;gap:12px;padding:7px 8px}
+  .data-table td::before{content:attr(data-label);color:var(--ink-soft);font-size:13px;flex:0 0 88px}
+  .data-table .ops{justify-content:flex-end}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-card__num{font-size:28px}
+  .tag-wall{flex-direction:column}
+  .tag-group{align-items:flex-start}
+}
+@media (max-width:480px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ is_edit|yesno:"编辑方剂,新增方剂" }}{% endblock %}
+{% block page_key %}formula-form{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:formula_list' %}">方剂库</a> / {{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>{{ page_title }}</h1><p class="muted small">君臣佐使配伍 · 十八反自动校验</p></div>
+</section>
+
+{% if form.non_field_errors %}
+<div class="alert alert--error">{{ form.non_field_errors }}</div>
+{% endif %}
+
+<div class="card">
+  <h2>基本信息</h2>
+  <form class="form-grid" method="post" data-validate>
+    {% csrf_token %}
+    {% for field in form %}
+    {% if field.name not in 'flavors,channels' %}
+    <div class="form-item">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:"; " }}</div>{% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+<div class="card">
+  <h2>组成药材 · 君臣佐使</h2>
+  <div id="rx-warning" class="alert alert--warning" hidden></div>
+  <table class="data-table data-table--compact" id="items-body">
+    <thead><tr><th>药材</th><th>剂量(g)</th><th>角色</th><th>操作</th></tr></thead>
+    <tbody>
+      <template id="item-row-tpl">
+        <tr>
+          <td>
+            <select name="herb_id[]" required>
+              <option value="">请选择药材…</option>
+            </select>
+          </td>
+          <td><input type="number" name="dose[]" min="0" step="0.5" required placeholder="如 9"></td>
+          <td>
+            <select name="role[]">
+              <option value="君">君</option>
+              <option value="臣">臣</option>
+              <option value="佐" selected>佐</option>
+              <option value="使">使</option>
+            </select>
+          </td>
+          <td><button type="button" class="btn btn-sm btn-danger" data-act="remove">移除</button></td>
+        </tr>
+      </template>
+    </tbody>
+  </table>
+  <button type="button" class="btn btn-ghost" id="add-item">＋ 添加药材</button>
+</div>
+
+<div class="form-actions form-actions--bottom">
+  <button type="submit" class="btn btn-primary">{{ is_edit|yesno:"保存修改,录入方剂" }}</button>
+  <a class="btn btn-ghost" href="{% url 'catalog:formula_list' %}">取消</a>
+</div>
+
+<script id="initial-items" type="application/json">{{ items_json|safe }}</script>
+<script id="herb-options" type="application/json">{{ herb_options|safe }}</script>
+<script id="roles-list" type="application/json">{{ roles|safe }}</script>
+</form>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/formula.js' %}" defer></script>{% endblock %}

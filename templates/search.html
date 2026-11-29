@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}搜索结果{% endblock %}
+{% block page_key %}search{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / 搜索{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>搜索：「{{ q|default:"" }}」</h1>
+  <p class="muted">共 {{ herbs|length }} 味药材 · {{ formulas|length }} 首方剂 · {{ cases|length }} 则医案</p></div>
+</section>
+
+{% if q %}
+<div class="search-cols">
+  <div class="card">
+    <h2>药材 ({{ herbs|length }})</h2>
+    {% if herbs %}<ul class="link-list">
+      {% for h in herbs %}<li><a href="{% url 'catalog:herb_detail' h.id %}">{{ h.name }}</a>
+        <span class="muted small">· {{ h.category }} · {{ h.nature }}</span></li>
+      {% endfor %}</ul>
+    {% else %}<p class="muted">未匹配到药材</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>方剂 ({{ formulas|length }})</h2>
+    {% if formulas %}<ul class="link-list">
+      {% for f in formulas %}<li><a href="{% url 'catalog:formula_detail' f.id %}">{{ f.name }}</a>
+        <span class="muted small">· {{ f.category }}</span></li>
+      {% endfor %}</ul>
+    {% else %}<p class="muted">未匹配到方剂</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>医案 ({{ cases|length }})</h2>
+    {% if cases %}<ul class="link-list">
+      {% for c in cases %}<li><a href="{% url 'catalog:case_detail' c.id %}">{{ c.patient_code }}</a>
+        <span class="muted small">· {{ c.syndrome }}</span></li>
+      {% endfor %}</ul>
+    {% else %}<p class="muted">未匹配到医案</p>{% endif %}
+  </div>
+</div>
+{% else %}
+  {% include "partials/_empty.html" with msg="请在上方输入关键词搜索" %}
+{% endif %}
+{% endblock %}

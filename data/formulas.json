@@ -1,0 +1,160 @@
+[
+  {
+    "id": 1,
+    "name": "麻黄汤",
+    "alias": "",
+    "source": "《伤寒论》",
+    "category": "解表剂",
+    "efficacy": "发汗解表，宣肺平喘",
+    "indication": "外感风寒表实证。恶寒发热，头身疼痛，无汗而喘，舌苔薄白，脉浮紧",
+    "items": [
+      {
+        "herb_id": 1,
+        "herb_name": "麻黄",
+        "dose": 9,
+        "role": "君"
+      },
+      {
+        "herb_id": 2,
+        "herb_name": "桂枝",
+        "dose": 6,
+        "role": "臣"
+      },
+      {
+        "herb_id": 5,
+        "herb_name": "杏仁",
+        "dose": 9,
+        "role": "佐"
+      },
+      {
+        "herb_id": 3,
+        "herb_name": "甘草",
+        "dose": 3,
+        "role": "使"
+      }
+    ],
+    "dosage_form": "汤剂",
+    "usage": "水煎服，温覆取微汗，中病即止",
+    "contraindication": "表虚自汗、体虚外感、疮家、衄家、亡血家禁用",
+    "note": "喘甚加苏子；兼湿加苍术",
+    "created_at": "2026-03-01 09:00:00",
+    "updated_at": "2026-03-01 09:00:00"
+  },
+  {
+    "id": 2,
+    "name": "桂枝汤",
+    "alias": "",
+    "source": "《伤寒论》",
+    "category": "解表剂",
+    "efficacy": "解肌发表，调和营卫",
+    "indication": "外感风寒表虚证。发热头痛，汗出恶风，鼻鸣干呕，苔白不渴，脉浮缓或浮弱",
+    "items": [
+      {
+        "herb_id": 2,
+        "herb_name": "桂枝",
+        "dose": 9,
+        "role": "君"
+      },
+      {
+        "herb_id": 13,
+        "herb_name": "白芍",
+        "dose": 9,
+        "role": "臣"
+      },
+      {
+        "herb_id": 14,
+        "herb_name": "生姜",
+        "dose": 9,
+        "role": "佐"
+      },
+      {
+        "herb_id": 15,
+        "herb_name": "大枣",
+        "dose": 3,
+        "role": "佐"
+      },
+      {
+        "herb_id": 3,
+        "herb_name": "甘草",
+        "dose": 6,
+        "role": "使"
+      }
+    ],
+    "dosage_form": "汤剂",
+    "usage": "水煎服，服后啜热稀粥，温覆取微汗",
+    "contraindication": "表实无汗、汗多、高热、口渴者不宜",
+    "note": "风寒兼项背强几几加葛根",
+    "created_at": "2026-03-01 09:00:00",
+    "updated_at": "2026-03-01 09:00:00"
+  },
+  {
+    "id": 3,
+    "name": "四君子汤",
+    "alias": "",
+    "source": "《太平惠民和剂局方》",
+    "category": "补益剂",
+    "efficacy": "益气健脾",
+    "indication": "脾胃气虚证。面色萎白，语声低微，气短乏力，食少便溏，舌淡苔白，脉虚弱",
+    "items": [
+      {
+        "herb_id": 16,
+        "herb_name": "人参",
+        "dose": 9,
+        "role": "君"
+      },
+      {
+        "herb_id": 7,
+        "herb_name": "白术",
+        "dose": 9,
+        "role": "臣"
+      },
+      {
+        "herb_id": 8,
+        "herb_name": "茯苓",
+        "dose": 9,
+        "role": "佐"
+      },
+      {
+        "herb_id": 3,
+        "herb_name": "甘草",
+        "dose": 6,
+        "role": "使"
+      }
+    ],
+    "dosage_form": "汤剂",
+    "usage": "水煎服",
+    "contraindication": "阴虚内热、脾胃湿热者不宜",
+    "note": "脾胃虚寒甚加干姜",
+    "created_at": "2026-03-01 09:00:00",
+    "updated_at": "2026-03-01 09:00:00"
+  },
+  {
+    "id": 4,
+    "name": "配伍禁忌演示方",
+    "alias": "",
+    "source": "教学示例",
+    "category": "泻下剂",
+    "efficacy": "仅用于演示十八反校验",
+    "indication": "非临床用方",
+    "items": [
+      {
+        "herb_id": 3,
+        "herb_name": "甘草",
+        "dose": 6,
+        "role": "君"
+      },
+      {
+        "herb_id": 12,
+        "herb_name": "甘遂",
+        "dose": 1,
+        "role": "臣"
+      }
+    ],
+    "dosage_form": "散剂",
+    "usage": "（教学演示，不可服用）",
+    "contraindication": "甘草反甘遂",
+    "note": "用于触发十八反配伍禁忌提示",
+    "created_at": "2026-03-01 09:00:00",
+    "updated_at": "2026-03-01 09:00:00"
+  }
+]

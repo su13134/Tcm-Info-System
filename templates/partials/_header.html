@@ -1,0 +1,9 @@
+{% load static %}
+<header class="top-bar" role="banner">
+  <button class="nav-toggle" id="nav-toggle" aria-label="切换侧边栏">☰</button>
+  <form class="global-search" method="get" action="{% url 'catalog:search' %}">
+    <input type="search" name="q" placeholder="全局搜索：药材 / 方剂 / 医案…" aria-label="全局搜索">
+    <button type="submit">搜索</button>
+  </form>
+  <div class="top-right">岐黄 · 数据馆</div>
+</header>

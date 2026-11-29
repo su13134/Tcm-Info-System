@@ -1,0 +1,24 @@
+{% load static %}
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <img src="{% static 'img/logo.svg' %}" alt="" width="34" height="34">
+    <span>岐黄 · 数据馆</span>
+  </div>
+  <nav aria-label="主导航">
+    <a class="nav-item {% if request.resolver_match.url_name == 'index' %}is-active{% endif %}"
+       href="{% url 'catalog:index' %}"><span class="ico">◈</span><span class="txt">总览</span></a>
+    <div class="nav-group">药材</div>
+    <a class="nav-item {% if 'herb' in request.resolver_match.url_name %}is-active{% endif %}"
+       href="{% url 'catalog:herb_list' %}"><span class="ico">❧</span><span class="txt">中药材库</span></a>
+    <div class="nav-group">方剂</div>
+    <a class="nav-item {% if 'formula' in request.resolver_match.url_name %}is-active{% endif %}"
+       href="{% url 'catalog:formula_list' %}"><span class="ico">☷</span><span class="txt">方剂库</span></a>
+    <div class="nav-group">医案</div>
+    <a class="nav-item {% if 'case' in request.resolver_match.url_name %}is-active{% endif %}"
+       href="{% url 'catalog:case_list' %}"><span class="ico">✎</span><span class="txt">医案录</span></a>
+  </nav>
+  <form class="side-reset" method="post" action="{% url 'catalog:data_reset' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-ghost btn-sm" data-confirm="确定恢复初始演示数据？当前所有修改将丢失">重置演示数据</button>
+  </form>
+</aside>

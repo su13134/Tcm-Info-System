@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "patient_code": "P-2026-001",
+    "gender": "男",
+    "age_range": "30-39",
+    "visit_date": "2026-03-12",
+    "chief_complaint": "恶寒发热、无汗而喘两日",
+    "four_exams": "望：舌淡苔薄白；闻：呼吸略促；问：恶寒重、发热轻、无汗、头身疼；切：脉浮紧",
+    "syndrome": "风寒表实证",
+    "method": "辛温发汗，宣肺平喘",
+    "formula_id": 1,
+    "prescription": "麻黄9g 桂枝6g 杏仁9g 炙甘草3g，水煎温服",
+    "outcome": "一剂汗出，热退喘平，二剂而愈",
+    "comment": "风寒束表、卫阳被遏、肺气失宣，故以麻黄汤开腠发汗、宣肺平喘。中病即止，不必尽剂。",
+    "created_at": "2026-03-12 10:20:00",
+    "updated_at": "2026-03-12 10:20:00"
+  },
+  {
+    "id": 2,
+    "patient_code": "P-2026-002",
+    "gender": "女",
+    "age_range": "40-49",
+    "visit_date": "2026-04-05",
+    "chief_complaint": "胃脘隐痛、食少便溏三月余",
+    "four_exams": "望：面色萎白；闻：语声低微；问：纳差、乏力、食后胃脘胀；切：脉虚弱",
+    "syndrome": "气虚证",
+    "method": "益气健脾",
+    "formula_id": 3,
+    "prescription": "党参12g 白术9g 茯苓9g 炙甘草6g，水煎服，日一剂",
+    "outcome": "服药 14 剂后食欲好转，便溏止，面色渐复",
+    "comment": "脾胃为后天之本，气虚则运化失职。四君子为补气基础方，加减化裁甚广。",
+    "created_at": "2026-04-05 14:10:00",
+    "updated_at": "2026-04-05 14:10:00"
+  },
+  {
+    "id": 3,
+    "patient_code": "P-2026-003",
+    "gender": "男",
+    "age_range": "20-29",
+    "visit_date": "2026-05-20",
+    "chief_complaint": "发热、咽痛、口渴一日",
+    "four_exams": "望：舌红苔薄黄；闻：咽微痛；问：发热 38.5℃、出汗、口渴欲饮；切：脉浮数",
+    "syndrome": "风热表证",
+    "method": "疏风清热，解毒利咽",
+    "formula_id": null,
+    "prescription": "金银花15g 连翘12g 板蓝根15g 薄荷6g 桔梗9g 生甘草6g",
+    "outcome": "一剂热退，三剂咽痛止",
+    "comment": "风热上扰、热毒蕴咽，治以辛凉解表、清热解毒。",
+    "created_at": "2026-05-20 09:30:00",
+    "updated_at": "2026-05-20 09:30:00"
+  }
+]

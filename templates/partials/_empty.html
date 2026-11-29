@@ -1,0 +1,11 @@
+{% load static %}
+<div class="empty-state">
+  <svg class="empty-state__icon" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M60 15c-8 0-15 5-15 15 0 8 4 15 15 20-4 20-15 30-25 35h50c-10-5-21-15-25-35 11-5 15-12 15-20 0-10-7-15-15-15z" fill="none" stroke="#c08a3e" stroke-width="2"/>
+    <line x1="60" y1="70" x2="60" y2="100" stroke="#3f6f5f" stroke-width="2"/>
+    <line x1="45" y1="85" x2="30" y2="75" stroke="#3f6f5f" stroke-width="2"/>
+    <line x1="75" y1="85" x2="90" y2="75" stroke="#3f6f5f" stroke-width="2"/>
+  </svg>
+  <p class="muted">{{ msg|default:"暂无数据" }}</p>
+  {% if action_url %}<a class="btn btn-primary" href="{% url action_url %}">{{ action_text|default:"录入第一条" }}</a>{% endif %}
+</div>

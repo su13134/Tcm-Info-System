@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load tcm_extras %}
+{% block title %}{{ is_edit|yesno:"编辑药材,新增药材" }}{% endblock %}
+{% block page_key %}herb-form{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:herb_list' %}">中药材库</a> / {{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>{{ page_title }}</h1><p class="muted small">带 * 为必填项</p></div>
+</section>
+
+{% if form.non_field_errors %}
+<div class="alert alert--error">{{ form.non_field_errors }}</div>
+{% endif %}
+
+<form class="form-grid" method="post" data-validate>
+  {% csrf_token %}
+  {% for field in form %}
+    {% if field.name in 'flavors,channels' %}
+    <div class="form-item form-item--full">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      <div class="chip-group">
+        {% for cb in field %}{% if cb.data.selected %}
+          <label class="chip is-on">{{ cb.choice_label }}{{ cb.tag }}</label>
+        {% else %}
+          <label class="chip">{{ cb.choice_label }}{{ cb.tag }}</label>
+        {% endif %}{% endfor %}
+      </div>
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:"; " }}</div>{% endif %}
+    </div>
+    {% else %}
+    <div class="form-item">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:"; " }}</div>{% endif %}
+    </div>
+    {% endif %}
+  {% endfor %}
+  <div class="form-item form-item--full form-actions">
+    <button type="submit" class="btn btn-primary">{{ is_edit|yesno:"保存修改,录入药材" }}</button>
+    <a class="btn btn-ghost" href="{% url 'catalog:herb_list' %}">取消</a>
+  </div>
+</form>
+{% endblock %}

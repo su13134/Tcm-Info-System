@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load tcm_extras %}
+{% block title %}{{ formula.name }}{% endblock %}
+{% block page_key %}formula-detail{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:formula_list' %}">方剂库</a> / {{ formula.name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ formula.name }}{% if formula.alias %}<small class="muted">（{{ formula.alias }}）</small>{% endif %}</h1>
+    <p class="muted small">编号 #{{ formula.id }}{% if formula.source %} · {{ formula.source }}{% endif %}</p>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn btn-ghost" href="{% url 'catalog:formula_update' formula.id %}">编辑</a>
+    <form method="post" action="{% url 'catalog:formula_delete' formula.id %}" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger"
+              data-confirm="确定删除《{{ formula.name }}》？此操作不可撤销">删除</button>
+    </form>
+  </div>
+</section>
+
+<div class="detail-grid">
+  <div class="card">
+    <h2>方论</h2>
+    <table class="kv-table">
+      <tr><th>方剂分类</th><td><span class="tag tag--cat">{{ formula.category }}</span></td></tr>
+      <tr><th>剂型</th><td>{{ formula.dosage_form|default:"—" }}</td></tr>
+      <tr><th>出处</th><td>{{ formula.source|default:"—" }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>功用</h2>
+    <p>{{ formula.efficacy }}</p>
+    <h3 class="h3-sub">主治</h3>
+    <p>{{ formula.indication }}</p>
+  </div>
+
+  <div class="card">
+    <h2>君臣佐使 · 组成（{{ formula.items|length }} 味）</h2>
+    <table class="data-table data-table--compact">
+      <thead><tr><th>角色</th><th>药材</th><th>剂量(g)</th></tr></thead>
+      <tbody>
+      {% for it in formula.items %}
+        <tr>
+          <td><span class="{{ it.role|role_badge }}">{{ it.role }}</span></td>
+          <td><a href="{% url 'catalog:herb_detail' it.herb_id %}">{{ it.herb_name }}</a></td>
+          <td>{{ it.dose }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>煎服法</h2>
+    <p>{{ formula.usage|default:"—" }}</p>
+  </div>
+  <div class="card">
+    <h2>禁忌</h2>
+    <p>{{ formula.contraindication|default:"—" }}</p>
+  </div>
+
+  {% if formula.note %}
+  <div class="card detail-grid__span">
+    <h2>加减化裁</h2>
+    <p>{{ formula.note }}</p>
+  </div>
+  {% endif %}
+
+  <div class="card detail-grid__span">
+    <h2>关联医案（{{ related_cases|length }}）</h2>
+    {% if related_cases %}
+    <table class="data-table data-table--compact">
+      <thead><tr><th>患者编号</th><th>就诊日期</th><th>证型</th><th>治法</th></tr></thead>
+      <tbody>
+        {% for c in related_cases %}
+        <tr>
+          <td><a href="{% url 'catalog:case_detail' c.id %}">{{ c.patient_code }}</a></td>
+          <td>{{ c.visit_date }}</td>
+          <td><span class="tag">{{ c.syndrome }}</span></td>
+          <td>{{ c.method }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">暂无医案引用本方剂</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

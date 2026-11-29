@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}医案录{% endblock %}
+{% block page_key %}case-list{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / 医案录{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>医案录</h1><p class="muted">共 {{ total }} 则医案 · 理法方药诊疗链</p></div>
+  <div class="page-head__actions">
+    <a class="btn btn-primary" href="{% url 'catalog:case_create' %}">＋ 新增医案</a>
+  </div>
+</section>
+
+<form class="filter-bar" method="get" action="{% url 'catalog:case_list' %}">
+  <div class="search-box">
+    <input type="search" name="q" value="{{ query.q|default:'' }}" placeholder="搜索主诉 / 治法 / 处方" aria-label="搜索医案">
+  </div>
+  <select name="syndrome" aria-label="证型">
+    <option value="">全部证型</option>
+    {% for s in syndromes %}<option value="{{ s }}" {% if query.syndrome == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">筛选</button>
+  <a class="btn btn-link" href="{% url 'catalog:case_list' %}">清空</a>
+</form>
+
+{% if items %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr>
+      <th><a href="?{{ query_string }}&sort=visit_date&order={% if query.order == 'asc' %}desc{% else %}asc{% endif %}">编号/日期</a></th>
+      <th>患者</th><th>证型</th><th>治法</th><th>关联方剂</th><th>操作</th>
+    </tr></thead>
+    <tbody>
+    {% for c in items %}
+      <tr>
+        <td data-label="编号"><a href="{% url 'catalog:case_detail' c.id %}">{{ c.patient_code }}</a>
+          <div class="muted small">{{ c.visit_date }}</div></td>
+        <td data-label="患者">{{ c.gender|default:"—" }} · {{ c.age_range|default:"—" }}</td>
+        <td data-label="证型"><span class="tag tag--cat">{{ c.syndrome }}</span></td>
+        <td data-label="治法">{{ c.method }}</td>
+        <td data-label="关联方剂">
+          {% if c.formula_id %}<a href="{% url 'catalog:formula_detail' c.formula_id %}">{{ c.formula_name }}</a>
+          {% else %}<span class="muted">{{ c.formula_name }}</span>{% endif %}
+        </td>
+        <td data-label="操作" class="ops">
+          <a class="btn btn-sm btn-ghost" href="{% url 'catalog:case_update' c.id %}">编辑</a>
+          <form method="post" action="{% url 'catalog:case_delete' c.id %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger"
+                    data-confirm="确定删除医案《{{ c.patient_code }}》？此操作不可撤销">删除</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "partials/_pagination.html" %}
+{% else %}
+  {% include "partials/_empty.html" with msg="没有符合条件的医案" action_url="catalog:case_create" action_text="录入第一则医案" %}
+{% endif %}
+{% endblock %}

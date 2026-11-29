@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static tcm_extras %}
+{% block title %}中药材库{% endblock %}
+{% block page_key %}herb-list{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / 中药材库{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>中药材库</h1><p class="muted">共 {{ total }} 味药材 · 支持性味归经多维检索</p></div>
+  <div class="page-head__actions">
+    <a class="btn btn-ghost" href="{% url 'catalog:herb_export' %}?{{ query_string }}">导出 CSV</a>
+    <a class="btn btn-primary" href="{% url 'catalog:herb_create' %}">＋ 新增药材</a>
+  </div>
+</section>
+
+<form class="filter-bar" method="get" action="{% url 'catalog:herb_list' %}" id="filter-form">
+  <div class="search-box">
+    <input type="search" name="q" value="{{ query.q|default:'' }}" id="live-search"
+           placeholder="搜索药名 / 别名 / 功效 / 产地" autocomplete="off" aria-label="搜索药材">
+    <span class="search-box__hint" id="search-hint"></span>
+  </div>
+  <select name="category" aria-label="功效分类">
+    <option value="">全部分类</option>
+    {% for c in categories %}<option value="{{ c }}" {% if query.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <select name="nature" aria-label="四气">
+    <option value="">全部四气</option>
+    {% for n in natures %}<option value="{{ n }}" {% if query.nature == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+  </select>
+  <select name="channel" aria-label="归经">
+    <option value="">全部归经</option>
+    {% for ch in channels %}<option value="{{ ch }}" {% if query.channel == ch %}selected{% endif %}>{{ ch }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">筛选</button>
+  <a class="btn btn-link" href="{% url 'catalog:herb_list' %}">清空</a>
+</form>
+
+{% if items %}
+<div class="table-wrap">
+  <table class="data-table" id="herb-table">
+    <thead><tr>
+      <th><a href="?{{ query_string }}&sort=id&order={% if query.order == 'asc' %}desc{% else %}asc{% endif %}">编号</a></th>
+      <th><a href="?{{ query_string }}&sort=name&order={% if query.order == 'asc' %}desc{% else %}asc{% endif %}">药材</a></th>
+      <th>功效分类</th><th>四气</th><th>五味</th><th>归经</th><th>毒性</th><th>操作</th>
+    </tr></thead>
+    <tbody id="herb-tbody">
+    {% for herb in items %}
+      <tr data-label="药材">
+        <td data-label="编号">{{ herb.id }}</td>
+        <td data-label="药材"><a class="link-strong" href="{% url 'catalog:herb_detail' herb.id %}">{{ herb.name }}</a>
+            {% if herb.alias %}<span class="muted small">（{{ herb.alias }}）</span>{% endif %}</td>
+        <td data-label="功效分类"><span class="tag tag--cat">{{ herb.category }}</span></td>
+        <td data-label="四气"><span class="tag {{ herb.nature|nature_class }}">{{ herb.nature }}</span></td>
+        <td data-label="五味">{{ herb.flavors|join_list }}</td>
+        <td data-label="归经">{{ herb.channels|join_list }}</td>
+        <td data-label="毒性"><span class="tag {{ herb.toxicity|toxicity_class }}">{{ herb.toxicity }}</span></td>
+        <td data-label="操作" class="ops">
+          <a class="btn btn-sm btn-ghost" href="{% url 'catalog:herb_update' herb.id %}">编辑</a>
+          <form method="post" action="{% url 'catalog:herb_delete' herb.id %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger"
+                    data-confirm="确定删除《{{ herb.name }}》？此操作不可撤销">删除</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "partials/_pagination.html" %}
+{% else %}
+  {% include "partials/_empty.html" with msg="没有符合条件的药材" action_url="catalog:herb_create" action_text="录入第一味药材" %}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/herb.js' %}" defer></script>{% endblock %}

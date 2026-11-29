@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load tcm_extras %}
+{% block title %}{{ herb.name }}{% endblock %}
+{% block page_key %}herb-detail{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:herb_list' %}">中药材库</a> / {{ herb.name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ herb.name }}{% if herb.alias %}<small class="muted">（{{ herb.alias }}）</small>{% endif %}</h1>
+    <p class="muted small">编号 #{{ herb.id }} · {% if herb.pinyin %}{{ herb.pinyin }}{% endif %}</p>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn btn-ghost" href="{% url 'catalog:herb_update' herb.id %}">编辑</a>
+    <form method="post" action="{% url 'catalog:herb_delete' herb.id %}" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger"
+              data-confirm="确定删除《{{ herb.name }}》？此操作不可撤销">删除</button>
+    </form>
+  </div>
+</section>
+
+{% if herb.toxicity != '无毒' %}
+<div class="toxicity-warn">⚠ 本药材含毒性（{{ herb.toxicity }}），使用请注意禁忌与炮制方法</div>
+{% endif %}
+
+<div class="detail-grid">
+  <div class="card">
+    <h2>性味归经</h2>
+    <div class="tag-wall">
+      <div class="tag-group"><span class="muted">功效分类</span><span class="tag tag--cat">{{ herb.category }}</span></div>
+      <div class="tag-group"><span class="muted">四气</span><span class="tag {{ herb.nature|nature_class }}">{{ herb.nature }}</span></div>
+      <div class="tag-group"><span class="muted">五味</span>
+        {% for f in herb.flavors %}<span class="tag">{{ f }}</span>{% endfor %}
+      </div>
+      <div class="tag-group"><span class="muted">归经</span>
+        {% for c in herb.channels %}<span class="tag">{{ c }}</span>{% endfor %}
+      </div>
+      <div class="tag-group"><span class="muted">毒性</span><span class="tag {{ herb.toxicity|toxicity_class }}">{{ herb.toxicity }}</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>基本信息</h2>
+    <table class="kv-table">
+      <tr><th>药用部位</th><td>{{ herb.part|default:"—" }}</td></tr>
+      <tr><th>道地产区</th><td>{{ herb.origin|default:"—" }}</td></tr>
+      <tr><th>炮制方法</th><td>{{ herb.processing|default:"—" }}</td></tr>
+      <tr><th>常用剂量</th><td>{% if herb.dose_min %}{{ herb.dose_min }}–{{ herb.dose_max }} g{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="card detail-grid__span">
+    <h2>功效主治</h2>
+    <p>{{ herb.efficacy }}</p>
+  </div>
+
+  <div class="card">
+    <h2>用法用量</h2>
+    <p>{{ herb.usage|default:"—" }}</p>
+  </div>
+  <div class="card">
+    <h2>禁忌</h2>
+    <p>{{ herb.contraindication|default:"—" }}</p>
+  </div>
+  {% if herb.note %}
+  <div class="card detail-grid__span">
+    <h2>备注</h2>
+    <p>{{ herb.note }}</p>
+  </div>
+  {% endif %}
+
+  <div class="card detail-grid__span">
+    <h2>含本药材的方剂（{{ related_formulas|length }}）</h2>
+    {% if related_formulas %}
+    <table class="data-table data-table--compact">
+      <thead><tr><th>方名</th><th>分类</th><th>出处</th><th>操作</th></tr></thead>
+      <tbody>
+        {% for f in related_formulas %}
+        <tr>
+          <td><a href="{% url 'catalog:formula_detail' f.id %}">{{ f.name }}</a></td>
+          <td>{{ f.category }}</td>
+          <td class="muted">{{ f.source|default:"—" }}</td>
+          <td><a href="{% url 'catalog:formula_detail' f.id %}" class="btn btn-sm btn-ghost">查看</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">暂无方剂收录本药材</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

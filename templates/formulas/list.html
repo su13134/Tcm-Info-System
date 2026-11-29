@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}方剂库{% endblock %}
+{% block page_key %}formula-list{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / 方剂库{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>方剂库</h1><p class="muted">共 {{ total }} 首方剂 · 君臣佐使配伍记录</p></div>
+  <div class="page-head__actions">
+    <a class="btn btn-primary" href="{% url 'catalog:formula_create' %}">＋ 新增方剂</a>
+  </div>
+</section>
+
+<form class="filter-bar" method="get" action="{% url 'catalog:formula_list' %}">
+  <div class="search-box">
+    <input type="search" name="q" value="{{ query.q|default:'' }}" placeholder="搜索方名 / 出处 / 功用" aria-label="搜索方剂">
+  </div>
+  <select name="category" aria-label="方剂分类">
+    <option value="">全部分类</option>
+    {% for c in categories %}<option value="{{ c }}" {% if query.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">筛选</button>
+  <a class="btn btn-link" href="{% url 'catalog:formula_list' %}">清空</a>
+</form>
+
+{% if items %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr>
+      <th>编号</th>
+      <th><a href="?{{ query_string }}&sort=name&order={% if query.order == 'asc' %}desc{% else %}asc{% endif %}">方名</a></th>
+      <th>分类</th><th>出处</th><th>功用</th><th>药味数</th><th>操作</th>
+    </tr></thead>
+    <tbody>
+    {% for f in items %}
+      <tr>
+        <td data-label="编号">{{ f.id }}</td>
+        <td data-label="方名"><a class="link-strong" href="{% url 'catalog:formula_detail' f.id %}">{{ f.name }}</a></td>
+        <td data-label="分类"><span class="tag tag--cat">{{ f.category }}</span></td>
+        <td data-label="出处" class="muted small">{{ f.source|default:"—" }}</td>
+        <td data-label="功用" class="ellipsis">{{ f.efficacy }}</td>
+        <td data-label="药味数"><span class="tag">{{ f.items|length }} 味</span></td>
+        <td data-label="操作" class="ops">
+          <a class="btn btn-sm btn-ghost" href="{% url 'catalog:formula_update' f.id %}">编辑</a>
+          <form method="post" action="{% url 'catalog:formula_delete' f.id %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger"
+                    data-confirm="确定删除《{{ f.name }}》？此操作不可撤销">删除</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "partials/_pagination.html" %}
+{% else %}
+  {% include "partials/_empty.html" with msg="没有符合条件的方剂" action_url="catalog:formula_create" action_text="录入第一首方剂" %}
+{% endif %}
+{% endblock %}

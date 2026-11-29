@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ case.patient_code }}{% endblock %}
+{% block page_key %}case-detail{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:case_list' %}">医案录</a> / {{ case.patient_code }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>医案 · {{ case.patient_code }}</h1>
+    <p class="muted small">就诊日期 {{ case.visit_date }} · {{ case.gender|default:"—" }} · {{ case.age_range|default:"—" }}</p>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn btn-ghost" href="{% url 'catalog:case_update' case.id %}">编辑</a>
+    <form method="post" action="{% url 'catalog:case_delete' case.id %}" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger"
+              data-confirm="确定删除医案《{{ case.patient_code }}》？此操作不可撤销">删除</button>
+    </form>
+  </div>
+</section>
+
+<div class="case-chain">
+  <div class="case-chain__step">
+    <div class="case-chain__num">理</div>
+    <div class="card">
+      <h2>主诉</h2>
+      <p>{{ case.chief_complaint }}</p>
+      <h3 class="h3-sub">四诊记录</h3>
+      <p>{{ case.four_exams|default:"—" }}</p>
+    </div>
+  </div>
+  <div class="case-chain__arrow">→</div>
+  <div class="case-chain__step">
+    <div class="case-chain__num">法</div>
+    <div class="card">
+      <h2>辨证</h2>
+      <p><span class="tag tag--cat">{{ case.syndrome }}</span></p>
+      <h3 class="h3-sub">治法</h3>
+      <p>{{ case.method }}</p>
+    </div>
+  </div>
+  <div class="case-chain__arrow">→</div>
+  <div class="case-chain__step">
+    <div class="case-chain__num">方</div>
+    <div class="card">
+      <h2>选用方剂</h2>
+      {% if formula %}
+        <p><a href="{% url 'catalog:formula_detail' formula.id %}">{{ formula.name }}</a>
+           <span class="muted small">· {{ formula.category }}</span></p>
+      {% elif case.formula_id %}
+        <p class="muted">原关联方剂已被删除</p>
+      {% else %}
+        <p class="muted">自拟方</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="case-chain__arrow">→</div>
+  <div class="case-chain__step">
+    <div class="case-chain__num">药</div>
+    <div class="card">
+      <h2>处方</h2>
+      <p>{{ case.prescription|default:"—" }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div class="card">
+    <h2>疗效 / 复诊</h2>
+    <p>{{ case.outcome|default:"—" }}</p>
+  </div>
+  <div class="card">
+    <h2>按语</h2>
+    <p>{{ case.comment|default:"—" }}</p>
+  </div>
+</div>
+{% endblock %}

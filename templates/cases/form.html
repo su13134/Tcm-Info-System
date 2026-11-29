@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ is_edit|yesno:"编辑医案,新增医案" }}{% endblock %}
+{% block page_key %}case-form{% endblock %}
+{% block breadcrumb %}<a href="{% url 'catalog:index' %}">首页</a> / <a href="{% url 'catalog:case_list' %}">医案录</a> / {{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>{{ page_title }}</h1><p class="muted small">患者信息脱敏存储 · 带 * 为必填项</p></div>
+</section>
+
+{% if form.non_field_errors %}
+<div class="alert alert--error">{{ form.non_field_errors }}</div>
+{% endif %}
+
+<form class="form-grid" method="post" data-validate>
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="form-item form-item{% if field.field.widget.input_type == 'date' or field.name == 'gender' or field.name == 'age_range' %}{% endif %}">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:"; " }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  <div class="form-item form-item--full form-actions">
+    <button type="submit" class="btn btn-primary">{{ is_edit|yesno:"保存修改,录入医案" }}</button>
+    <a class="btn btn-ghost" href="{% url 'catalog:case_list' %}">取消</a>
+  </div>
+</form>
+{% endblock %}

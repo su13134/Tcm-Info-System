@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}总览{% endblock %}
+{% block page_key %}home{% endblock %}
+{% block breadcrumb %}<span>首页</span>{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div><h1>岐黄 · 数据馆</h1><p class="muted">中医药信息管理系统 · 首页总览</p></div>
+</section>
+
+<div class="stat-grid">
+  <div class="card stat-card">
+    <div class="stat-card__label">中药材</div>
+    <div class="stat-card__num">{{ stats.herb_count }}</div>
+    <div class="stat-card__sub muted">覆盖 {{ stats.category_count }} 个功效分类</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-card__label">方剂</div>
+    <div class="stat-card__num">{{ stats.formula_count }}</div>
+    <div class="stat-card__sub muted">君臣佐使配伍全记录</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-card__label">医案</div>
+    <div class="stat-card__num">{{ stats.case_count }}</div>
+    <div class="stat-card__sub muted">理法方药诊疗链</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-card__label">数据入口</div>
+    <div class="stat-card__sub">
+      <a class="btn btn-ghost btn-sm" href="{% url 'catalog:herb_create' %}">＋ 新增药材</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'catalog:formula_create' %}">＋ 新增方剂</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'catalog:case_create' %}">＋ 新增医案</a>
+    </div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h2>功效分类分布</h2>
+    <div id="dist-chart"></div>
+    {{ stats.category_distribution|json_script:"dist-data" }}
+  </div>
+
+  <div class="card">
+    <h2>最近录入</h2>
+    <table class="data-table data-table--compact">
+      <thead><tr><th>编号</th><th>药材</th><th>分类</th><th>更新时间</th></tr></thead>
+      <tbody>
+      {% for h in stats.latest_herbs %}
+        <tr>
+          <td>{{ h.id }}</td>
+          <td><a href="{% url 'catalog:herb_detail' h.id %}">{{ h.name }}</a></td>
+          <td><span class="tag tag--cat">{{ h.category }}</span></td>
+          <td class="muted small">{{ h.updated_at }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted">暂无数据</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/chart.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,15 @@
+{% if pages > 1 %}
+<nav class="pager" aria-label="分页">
+  {% if has_prev %}
+    <a class="pager__btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page|add:'-1' }}">上一页</a>
+  {% else %}
+    <span class="pager__btn is-disabled">上一页</span>
+  {% endif %}
+  <span class="pager__info">第 {{ page }} / {{ pages }} 页 · 共 {{ total }} 条</span>
+  {% if has_next %}
+    <a class="pager__btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page|add:'1' }}">下一页</a>
+  {% else %}
+    <span class="pager__btn is-disabled">下一页</span>
+  {% endif %}
+</nav>
+{% endif %}
