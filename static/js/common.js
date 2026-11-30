@@ -85,11 +85,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---- Chip 多选 ---- */
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    chip.classList.toggle('is-on');
+  $$('.chip').forEach(chip => {
     const box = $('input[type=checkbox]', chip);
-    if (box) box.checked = chip.classList.contains('is-on');
-  }));
+    if (!box) return;
+    const sync = () => chip.classList.toggle('is-on', box.checked);
+    box.addEventListener('change', sync);
+    sync();
+  });
 
   /* ---- 移动端侧栏 ---- */
   $('#nav-toggle')?.addEventListener('click', () => $('#sidebar')?.classList.toggle('is-open'));

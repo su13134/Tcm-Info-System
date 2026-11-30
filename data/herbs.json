@@ -340,5 +340,31 @@
     "note": "十八反演示条目",
     "created_at": "2026-03-01 09:00:00",
     "updated_at": "2026-03-01 09:00:00"
+  },
+  {
+    "name": "11",
+    "alias": "",
+    "pinyin": "",
+    "category": "解表药",
+    "nature": "寒",
+    "flavors": [
+      "酸"
+    ],
+    "channels": [
+      "肺"
+    ],
+    "efficacy": "11",
+    "part": "",
+    "origin": "",
+    "processing": "",
+    "dose_min": null,
+    "dose_max": null,
+    "toxicity": "无毒",
+    "contraindication": "",
+    "usage": "",
+    "note": "",
+    "id": 13,
+    "created_at": "2026-11-30 10:20:07",
+    "updated_at": "2026-11-30 10:20:07"
   }
 ]
